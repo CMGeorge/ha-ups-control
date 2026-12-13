@@ -1,0 +1,148 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Conectare la UPS",
+        "description": "Alege cine comunică cu UPS-ul.",
+        "menu_options": {
+          "addon": "Add-on-ul Network UPS Tools (recomandat)",
+          "manual": "Serverul meu NUT"
+        }
+      },
+      "confirm_install": {
+        "title": "Instalare add-on NUT",
+        "description": "Add-on-ul Network UPS Tools va fi instalat, va primi un utilizator generat și va fi pornit. El interoghează porturile USB ale hostului: dacă ai alte discuri USB în folosință, fă asta într-un moment sigur."
+      },
+      "confirm_configure": {
+        "title": "Modificare add-on NUT",
+        "description": "Niciun utilizator din add-on nu poate rula comenzi. Se adaugă unul cu parolă generată și add-on-ul este repornit. Repornirea interoghează porturile USB ale hostului: dacă ai alte discuri USB în folosință, fă asta într-un moment sigur."
+      },
+      "confirm_start": {
+        "title": "Pornire add-on NUT",
+        "description": "Add-on-ul este oprit și va fi pornit. El interoghează porturile USB ale hostului: dacă ai alte discuri USB în folosință, fă asta într-un moment sigur."
+      },
+      "manual": {
+        "title": "Server NUT",
+        "description": "Utilizatorul are nevoie de instcmds și, pentru setări, de actions = set. Parola se verifică abia la prima comandă.",
+        "data": {
+          "host": "Adresă",
+          "port": "Port",
+          "username": "Utilizator",
+          "password": "Parolă"
+        }
+      },
+      "select_ups": {
+        "title": "Alege UPS-ul",
+        "data": {
+          "ups": "UPS"
+        }
+      }
+    },
+    "progress": {
+      "provision": "Pregătesc add-on-ul Network UPS Tools..."
+    },
+    "error": {
+      "cannot_connect": "Nu mă pot conecta la serverul NUT",
+      "no_ups": "Serverul nu raportează niciun UPS"
+    },
+    "abort": {
+      "addon_failed": "Add-on-ul nu a putut fi pregătit: {error}",
+      "cannot_connect": "Nu mă pot conecta la serverul NUT",
+      "no_ups": "Serverul nu raportează niciun UPS",
+      "already_configured": "Acest UPS este deja configurat"
+    }
+  },
+  "entity": {
+    "button": {
+      "beeper_disable": {
+        "name": "Dezactivează beeperul"
+      },
+      "beeper_enable": {
+        "name": "Activează beeperul"
+      },
+      "beeper_mute": {
+        "name": "Oprește temporar beeperul"
+      },
+      "beeper_toggle": {
+        "name": "Comută beeperul"
+      },
+      "beeper_off": {
+        "name": "Beeper oprit (învechit)"
+      },
+      "beeper_on": {
+        "name": "Beeper pornit (învechit)"
+      },
+      "driver_killpower": {
+        "name": "Driver: taie alimentarea"
+      },
+      "driver_reload": {
+        "name": "Driver: reîncarcă"
+      },
+      "driver_reload_or_error": {
+        "name": "Driver: reîncarcă sau eroare"
+      },
+      "driver_reload_or_exit": {
+        "name": "Driver: reîncarcă sau ieși"
+      },
+      "load_off": {
+        "name": "Oprește sarcina acum"
+      },
+      "load_off_delay": {
+        "name": "Oprește sarcina (întârziat)"
+      },
+      "load_on": {
+        "name": "Pornește sarcina"
+      },
+      "load_on_delay": {
+        "name": "Pornește sarcina (întârziat)"
+      },
+      "shutdown_default": {
+        "name": "Oprire: secvența implicită"
+      },
+      "shutdown_return": {
+        "name": "Oprire, revine la curent"
+      },
+      "shutdown_stayoff": {
+        "name": "Oprire și rămâne oprit"
+      },
+      "shutdown_stop": {
+        "name": "Anulează oprirea"
+      },
+      "test_battery_start_deep": {
+        "name": "Test profund baterie"
+      },
+      "test_battery_start_quick": {
+        "name": "Test rapid baterie"
+      },
+      "test_battery_stop": {
+        "name": "Oprește testul bateriei"
+      }
+    },
+    "number": {
+      "battery_charge_low": {
+        "name": "Prag baterie descărcată"
+      },
+      "battery_runtime_low": {
+        "name": "Prag autonomie redusă"
+      },
+      "driver_debug": {
+        "name": "Nivel depanare driver"
+      },
+      "driver_flag_allow_killpower": {
+        "name": "Permite tăierea din driver"
+      },
+      "input_transfer_high": {
+        "name": "Tensiune maximă de transfer"
+      },
+      "input_transfer_low": {
+        "name": "Tensiune minimă de transfer"
+      },
+      "ups_delay_shutdown": {
+        "name": "Întârziere la oprire"
+      },
+      "ups_delay_start": {
+        "name": "Întârziere la pornire"
+      }
+    }
+  }
+}

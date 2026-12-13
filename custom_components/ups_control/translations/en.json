@@ -1,0 +1,148 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to a UPS",
+        "description": "Choose how the UPS is served.",
+        "menu_options": {
+          "addon": "Use the Network UPS Tools add-on (recommended)",
+          "manual": "Use my own NUT server"
+        }
+      },
+      "confirm_install": {
+        "title": "Install the NUT add-on",
+        "description": "The Network UPS Tools add-on will be installed, given a generated user and started. It probes USB on the host: if other USB storage is in use, do this at a safe moment."
+      },
+      "confirm_configure": {
+        "title": "Change the NUT add-on",
+        "description": "No add-on user can run commands. A user with a generated password will be added and the add-on restarted. Restarting probes USB on the host: if other USB storage is in use, do this at a safe moment."
+      },
+      "confirm_start": {
+        "title": "Start the NUT add-on",
+        "description": "The add-on is stopped and will be started. It probes USB on the host: if other USB storage is in use, do this at a safe moment."
+      },
+      "manual": {
+        "title": "NUT server",
+        "description": "The user needs instcmds and, for settings, actions = set. The password is checked only when a command runs.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "select_ups": {
+        "title": "Select the UPS",
+        "data": {
+          "ups": "UPS"
+        }
+      }
+    },
+    "progress": {
+      "provision": "Preparing the Network UPS Tools add-on..."
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to the NUT server",
+      "no_ups": "The server reports no UPS"
+    },
+    "abort": {
+      "addon_failed": "The add-on could not be prepared: {error}",
+      "cannot_connect": "Cannot connect to the NUT server",
+      "no_ups": "The server reports no UPS",
+      "already_configured": "This UPS is already configured"
+    }
+  },
+  "entity": {
+    "button": {
+      "beeper_disable": {
+        "name": "Disable beeper"
+      },
+      "beeper_enable": {
+        "name": "Enable beeper"
+      },
+      "beeper_mute": {
+        "name": "Mute beeper"
+      },
+      "beeper_toggle": {
+        "name": "Toggle beeper"
+      },
+      "beeper_off": {
+        "name": "Beeper off (obsolete)"
+      },
+      "beeper_on": {
+        "name": "Beeper on (obsolete)"
+      },
+      "driver_killpower": {
+        "name": "Driver: kill power"
+      },
+      "driver_reload": {
+        "name": "Driver: reload"
+      },
+      "driver_reload_or_error": {
+        "name": "Driver: reload or error"
+      },
+      "driver_reload_or_exit": {
+        "name": "Driver: reload or exit"
+      },
+      "load_off": {
+        "name": "Load off now"
+      },
+      "load_off_delay": {
+        "name": "Load off (delayed)"
+      },
+      "load_on": {
+        "name": "Load on"
+      },
+      "load_on_delay": {
+        "name": "Load on (delayed)"
+      },
+      "shutdown_default": {
+        "name": "Shutdown: default sequence"
+      },
+      "shutdown_return": {
+        "name": "Shutdown, return with power"
+      },
+      "shutdown_stayoff": {
+        "name": "Shutdown and stay off"
+      },
+      "shutdown_stop": {
+        "name": "Cancel shutdown"
+      },
+      "test_battery_start_deep": {
+        "name": "Deep battery test"
+      },
+      "test_battery_start_quick": {
+        "name": "Quick battery test"
+      },
+      "test_battery_stop": {
+        "name": "Stop battery test"
+      }
+    },
+    "number": {
+      "battery_charge_low": {
+        "name": "Low battery level"
+      },
+      "battery_runtime_low": {
+        "name": "Low battery runtime"
+      },
+      "driver_debug": {
+        "name": "Driver debug level"
+      },
+      "driver_flag_allow_killpower": {
+        "name": "Allow driver kill power"
+      },
+      "input_transfer_high": {
+        "name": "High transfer voltage"
+      },
+      "input_transfer_low": {
+        "name": "Low transfer voltage"
+      },
+      "ups_delay_shutdown": {
+        "name": "Shutdown delay"
+      },
+      "ups_delay_start": {
+        "name": "Start delay"
+      }
+    }
+  }
+}
