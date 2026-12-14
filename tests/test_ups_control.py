@@ -4,23 +4,26 @@ Run: python3 tests/test_ups_control.py
 """
 
 import asyncio
-import importlib.util
+import importlib
 import json
 import re
 import sys
+import types
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / "custom_components" / "ups_control"
 
 
+# Stand-in package, so relative imports between the pure modules work.
+PACKAGE = types.ModuleType("ups_pkg")
+PACKAGE.__path__ = [str(ROOT)]
+sys.modules["ups_pkg"] = PACKAGE
+
+
 def load(name):
     """Import one module without running the package (which needs HA)."""
-    spec = importlib.util.spec_from_file_location(f"ups_{name}", ROOT / f"{name}.py")
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = module
-    spec.loader.exec_module(module)
-    return module
+    return importlib.import_module(f"ups_pkg.{name}")
 
 
 nut = load("nut_client")
@@ -213,6 +216,52 @@ class PresentationTest(unittest.TestCase):
         for name, value in WRITABLE.items():
             setting = helpers.SETTINGS.get(name, helpers.Setting())
             self.assertTrue(setting.minimum <= float(value) <= setting.maximum, name)
+
+    def test_sensors_follow_the_variables(self):
+        variables = {
+            "battery.charge": "100",
+            "ups.status": "OL CHRG",
+            "ups.load": "0",
+            "driver.name": "usbhid-ups",
+        }
+        keys = helpers.sensor_keys(variables)
+        self.assertEqual(
+            set(keys),
+            {"battery.charge", "ups.status", "ups.status.display", "ups.load", "ups.alarm"},
+        )
+        self.assertEqual(
+            helpers.sensor_value("ups.status.display", variables), "Online, Battery Charging"
+        )
+        self.assertEqual(helpers.sensor_value("ups.status", variables), "OL CHRG")
+        self.assertIsNone(helpers.sensor_value("ups.alarm", variables))
+        self.assertIsNone(helpers.sensor_value("ups.status.display", {"ups.status": "XX"}))
+        self.assertIsNone(
+            helpers.sensor_value("ups.beeper.status", {"ups.beeper.status": "odd"})
+        )
+
+    def test_takes_over_the_right_variable(self):
+        for key in ("ups.status", "ups.status.display", "battery.voltage.nominal",
+                    "input.voltage", "input.L1.current"):
+            self.assertEqual(helpers.adopted_key(f"NJoy_UPS 3000_123_{key}"), key)
+        self.assertIsNone(helpers.adopted_key("NJoy_UPS 3000_123_something.else"))
+
+    def test_finds_the_nut_entry_of_the_same_ups(self):
+        other = {"host": "a0d7b954-nut", "port": 3493, "alias": "njoy"}
+        self.assertTrue(helpers.same_ups(other, "njoy", "a0d7b954-nut", 3493, False))
+        self.assertTrue(helpers.same_ups({**other, "host": "localhost"}, "njoy", "a0d7b954-nut", 3493, True))
+        self.assertFalse(helpers.same_ups({**other, "host": "nas"}, "njoy", "a0d7b954-nut", 3493, False))
+        self.assertFalse(helpers.same_ups({**other, "alias": "rack"}, "njoy", "a0d7b954-nut", 3493, True))
+        self.assertTrue(helpers.same_ups({**other, "alias": None}, "njoy", "a0d7b954-nut", 3493, False))
+
+    def test_every_sensor_has_a_name(self):
+        for language in ("en", "ro"):
+            text = (ROOT / "translations" / f"{language}.json").read_text()
+            names = json.loads(text)["entity"]["sensor"]
+            for key, spec in helpers.SENSORS.items():
+                entry = names[helpers.slug(key)]
+                self.assertTrue(entry["name"], key)
+                if spec[5]:
+                    self.assertEqual(set(entry["state"]), set(spec[5]), key)
 
 
 if __name__ == "__main__":

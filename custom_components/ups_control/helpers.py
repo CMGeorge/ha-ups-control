@@ -8,6 +8,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
+from .sensor_types import SENSORS, STATE_TYPES
+
 CONTROL_USER = "ups_control"
 
 # Plans for the NUT add-on. Everything except CONNECT changes something on the
@@ -161,3 +163,62 @@ def as_number(value: str | None) -> float | None:
 def format_number(value: float) -> str:
     """Write a number the way upsrw would."""
     return str(int(value)) if value == int(value) else str(value)
+
+
+# Sensors, and taking them over from Home Assistant's NUT integration.
+
+KEY_STATUS = "ups.status"
+KEY_STATUS_DISPLAY = "ups.status.display"
+KEY_ALARM = "ups.alarm"
+AMBIENT_SENSORS = {
+    "ambient.humidity",
+    "ambient.humidity.status",
+    "ambient.temperature",
+    "ambient.temperature.status",
+}
+
+
+def sensor_keys(variables: dict[str, str]) -> list[str]:
+    """The sensors the NUT integration would create for these variables."""
+    ambient = variables.get("ambient.present") != "no"
+    return [
+        key
+        for key in SENSORS
+        if (
+            key in variables
+            or key == KEY_ALARM
+            or (key == KEY_STATUS_DISPLAY and KEY_STATUS in variables)
+        )
+        and (ambient or key not in AMBIENT_SENSORS)
+    ]
+
+
+def sensor_value(key: str, variables: dict[str, str]) -> str | None:
+    """State of one sensor."""
+    if key != KEY_STATUS_DISPLAY:
+        value = variables.get(key)
+        options = SENSORS[key][5]
+        return value if options is None or value in options else None
+    try:
+        return ", ".join(STATE_TYPES[flag] for flag in variables[KEY_STATUS].split())
+    except KeyError:
+        return None
+
+
+def adopted_key(unique_id: str) -> str | None:
+    """NUT variable behind a unique ID of the NUT integration (`<device>_<variable>`)."""
+    matches = [key for key in SENSORS if unique_id.endswith(f"_{key}")]
+    return max(matches, key=len) if matches else None
+
+
+def same_ups(
+    other: dict[str, Any], ups: str, host: str, port: int, use_addon: bool
+) -> bool:
+    """Whether a NUT integration entry reads the same UPS as this one.
+
+    With the add-on the other entry may reach it by IP or `localhost`, so only
+    the port and the UPS name are compared.
+    """
+    if other.get("alias") not in (None, ups) or other.get("port") != port:
+        return False
+    return use_addon or str(other.get("host", "")).lower() == host.lower()
