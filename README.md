@@ -60,7 +60,8 @@ While the official integration still reads the same UPS, this one creates no sen
 doubled. It remembers the entity IDs, names and enabled state used there.
 
 1. Install or update this integration and restart Home Assistant, **with the official one still set up**.
-2. Remove the official **Network UPS Tools** integration (the add-on stays).
+2. **Delete** the official **Network UPS Tools** integration (the add-on stays). Disabling it is not
+   enough: its entities would still own the entity IDs.
 3. Within about 30 seconds the sensors appear here with the same entity IDs, so dashboards,
    automations and history carry on.
 

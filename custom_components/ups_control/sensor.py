@@ -22,7 +22,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from . import UpsConfigEntry
 from .const import CONF_ADOPTED, CONF_USE_ADDON, NUT_DOMAIN
 from .coordinator import UpsCoordinator, UpsEntity
-from .helpers import adopted_key, same_ups, sensor_keys, sensor_value, slug
+from .helpers import adopted_key, same_ups, sensor_keys, sensor_value, slug, was_enabled
 from .sensor_types import SENSORS
 
 _LOGGER = logging.getLogger(__name__)
@@ -49,7 +49,7 @@ async def async_setup_entry(
                 found[key] = {
                     "entity_id": item.entity_id,
                     "name": item.name or item.original_name,
-                    "enabled": item.disabled_by is None,
+                    "enabled": was_enabled(item.disabled_by),
                 }
         known = entry.data.get(CONF_ADOPTED, {})
         merged = {**known, **found}
@@ -93,7 +93,8 @@ async def async_setup_entry(
     _sync()
     if not added:
         _LOGGER.info(
-            "Sensors for %s are left to the NUT integration until it is removed",
+            "Sensors for %s are left to the NUT integration until it is removed "
+            "(disabling it is not enough, its entities keep their IDs)",
             coordinator.ups,
         )
 

@@ -211,6 +211,15 @@ def adopted_key(unique_id: str) -> str | None:
     return max(matches, key=len) if matches else None
 
 
+def was_enabled(disabled_by: str | None) -> bool:
+    """Whether an entity was in use before its integration was disabled.
+
+    Disabling a whole integration or device marks every enabled entity, which
+    says nothing about the choice made for that entity.
+    """
+    return disabled_by in (None, "config_entry", "device")
+
+
 def same_ups(
     other: dict[str, Any], ups: str, host: str, port: int, use_addon: bool
 ) -> bool:

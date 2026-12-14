@@ -253,6 +253,12 @@ class PresentationTest(unittest.TestCase):
         self.assertFalse(helpers.same_ups({**other, "alias": "rack"}, "njoy", "a0d7b954-nut", 3493, True))
         self.assertTrue(helpers.same_ups({**other, "alias": None}, "njoy", "a0d7b954-nut", 3493, False))
 
+    def test_disabling_the_integration_does_not_disable_the_sensors(self):
+        for reason in (None, "config_entry", "device"):
+            self.assertTrue(helpers.was_enabled(reason), reason)
+        for reason in ("integration", "user", "hass"):
+            self.assertFalse(helpers.was_enabled(reason), reason)
+
     def test_every_sensor_has_a_name(self):
         for language in ("en", "ro"):
             text = (ROOT / "translations" / f"{language}.json").read_text()
