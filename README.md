@@ -13,8 +13,9 @@ change.
 > Enable only what you need.
 
 > [!WARNING]
-> Early version. The NUT communication is tested against a simulated server; the Home Assistant setup
-> screens and entities have **not yet been verified on a live installation**.
+> Early version, used on one installation (NUT add-on, NJoy 3000): setup, buttons, numbers and taking
+> over the sensors work there. Running the individual commands, changing settings and the
+> own-server option have **not been verified**.
 
 ## Requirements
 
