@@ -60,7 +60,9 @@ class UpsEntity(CoordinatorEntity[UpsCoordinator]):
         self._attr_unique_id = f"{entry_id}_{key}"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry_id)},
-            name=f"UPS {coordinator.ups} control",
+            name=coordinator.ups,
             manufacturer=data.get("device.mfr"),
             model=data.get("device.model"),
+            serial_number=data.get("device.serial") or data.get("ups.serial"),
+            sw_version=data.get("ups.firmware"),
         )
